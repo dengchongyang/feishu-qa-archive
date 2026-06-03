@@ -43,12 +43,19 @@ def _monitored_chat(chat_id: str) -> bool:
     return chat_id in allowed
 
 
-def write_faq_markdown(chat_name: str, pairs: list[tuple[dict, dict]]) -> Path:
+def write_faq_markdown(
+    chat_name: str,
+    pairs: list[tuple[dict, dict]],
+    *,
+    platform: str = "",
+) -> Path:
     ensure_output_dirs()
     safe = sanitize_file_component(chat_name)
-    path = conversation_log_dir() / f"{safe}_FAQ_History.md"
+    prefix = f"{platform}_" if platform else ""
+    path = conversation_log_dir() / f"{prefix}{safe}_FAQ_History.md"
+    platform_note = f"（{platform}）" if platform else ""
     lines = [
-        f"# {chat_name} — 历史问答草稿",
+        f"# {chat_name} — 历史问答草稿{platform_note}",
         "",
         f"> 自动生成，共 {len(pairs)} 组启发式配对，需人工筛选后入库。",
         "",

@@ -11,7 +11,7 @@ from loguru import logger
 from config import settings
 
 _client_lock = threading.Lock()
-_feishu_client: httpx.Client | None = None
+_http_client: httpx.Client | None = None
 
 _RETRYABLE_STATUS_CODES = {408, 425, 429, 500, 502, 503, 504}
 _RETRYABLE_EXCEPTIONS = (
@@ -32,13 +32,18 @@ def _build_client() -> httpx.Client:
     )
 
 
-def get_feishu_client() -> httpx.Client:
-    global _feishu_client
-    if _feishu_client is None:
+def get_http_client() -> httpx.Client:
+    global _http_client
+    if _http_client is None:
         with _client_lock:
-            if _feishu_client is None:
-                _feishu_client = _build_client()
-    return _feishu_client
+            if _http_client is None:
+                _http_client = _build_client()
+    return _http_client
+
+
+def get_feishu_client() -> httpx.Client:
+    """兼容旧名，与 get_http_client 共用同一连接池。"""
+    return get_http_client()
 
 
 def request_with_retry(

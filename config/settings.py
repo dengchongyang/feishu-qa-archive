@@ -9,6 +9,11 @@ class Settings(BaseSettings):
     feishu_app_secret: str = ""
     feishu_bot_name: str = ""
 
+    # Slack Bot 凭证（xoxb- 开头）
+    slack_bot_token: str = ""
+    slack_bot_user_id: str = ""  # 可选，不填则 auth.test 自动获取
+    slack_monitored_channel_ids: str = ""  # 逗号分隔；空表示所有频道
+
     # 输出目录（相对项目根目录或绝对路径）
     output_root: str = "output"
 

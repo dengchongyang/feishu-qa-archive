@@ -27,6 +27,7 @@ def append_qa_record(
     message_id: str = "",
     agent_id: str = "",
     feedback: str = "",
+    source: str = "",
     extra: dict | None = None,
 ) -> None:
     """直接写入一条问答记录。"""
@@ -36,6 +37,7 @@ def append_qa_record(
     ensure_output_dirs()
     record = {
         "timestamp": _now_iso(),
+        "source": source,
         "channel": channel,
         "user_query": (user_query or "").strip(),
         "bot_response": (bot_response or "").strip(),
